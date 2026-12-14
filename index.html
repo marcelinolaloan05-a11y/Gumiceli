@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gumiceli — Brand Identity</title>
+<meta name="description" content="Panduan identitas visual Gumiceli: logo, warna, tipografi, skala, dan penerapan.">
+<link rel="icon" href="assets/logo/badge.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="stamp">Brand Identity · One cup enough need more</p>
+    <img class="lockup" src="assets/logo/lockup-vertical.svg" alt="Gumiceli">
+    <p class="lede">Kedai kopi dan donat. Identitasnya monokrom dan grafis: kertas krem, tinta hitam pekat, motif grid tipis, dan satu logotype serif tebal yang mengisi hampir seluruh lebar kemasan.</p>
+    <p class="lede muted small">Tidak ada warna lain — warna datang dari produknya sendiri (glasir merah muda, gula, kopi), bukan dari desainnya.</p>
+    <div class="cover" aria-hidden="true">
+      <div class="solid"></div>
+      <div class="stack">
+        <div class="tint gridded"></div>
+        <div class="solid"></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="logo">
+    <p class="stamp">01 — Logo</p>
+    <h2>Logo</h2>
+    <p class="lede small muted">Tiga bentuk. Lockup untuk kesan pertama, wordmark untuk kemasan, badge untuk bidang kecil seperti stempel kopi dan favicon.</p>
+
+    <div class="logo-grid">
+      <div class="logo-card">
+        <img class="w-wordmark" src="assets/logo/wordmark.svg" alt="Wordmark Gumiceli">
+        <span class="cap">wordmark.svg</span>
+      </div>
+      <div class="logo-card on-ink">
+        <img class="w-wordmark" src="assets/logo/wordmark-reversed.svg" alt="Wordmark Gumiceli versi terang">
+        <span class="cap">wordmark-reversed.svg</span>
+      </div>
+      <div class="logo-card">
+        <img class="w-badge" src="assets/logo/badge.svg" alt="Badge cangkir Gumiceli">
+        <span class="cap">badge.svg</span>
+      </div>
+      <div class="logo-card on-ink">
+        <img class="w-badge" src="assets/logo/badge-reversed.svg" alt="Badge cangkir Gumiceli versi terang">
+        <span class="cap">badge-reversed.svg</span>
+      </div>
+      <div class="logo-card">
+        <img class="w-lockup" src="assets/logo/lockup-vertical.svg" alt="Lockup vertikal Gumiceli">
+        <span class="cap">lockup-vertical.svg</span>
+      </div>
+      <div class="logo-card on-ink">
+        <img class="w-lockup" src="assets/logo/lockup-vertical-reversed.svg" alt="Lockup vertikal Gumiceli versi terang">
+        <span class="cap">lockup-vertical-reversed.svg</span>
+      </div>
+    </div>
+
+    <h3 style="margin-top:var(--space-10)">Ruang aman</h3>
+    <p class="small muted">Jarak kosong minimal di sekeliling logo adalah <code>space-10</code> (48px, atau 2 kotak grid). Tidak ada elemen lain yang boleh masuk ke dalam area bergaris putus-putus.</p>
+    <div class="clearspace">
+      <div class="frame"><img src="assets/logo/wordmark.svg" alt=""></div>
+    </div>
+
+    <p class="note"><b>Ukuran minimum.</b> Wordmark 90px lebar di layar, 24mm di cetak. Badge 24px di layar, 8mm di cetak. Di bawah itu, pakai badge saja — jangan mengecilkan wordmark sampai huruf <b>i</b> dan <b>l</b> saling menyatu.</p>
+  </section>
+
+  <section id="prinsip">
+    <p class="stamp">02 — Fondasi</p>
+    <h2>Prinsip</h2>
+    <ol class="principles">
+      <li><div>
+        <h3>Dua warna saja</h3>
+        <p><code>paper</code> dan <code>ink</code>. Setiap permukaan adalah salah satu dari keduanya, dibalik — gelas putih bertinta hitam, gelas hitam bertinta krem. Tidak ada warna ketiga.</p>
+      </div></li>
+      <li><div>
+        <h3>Logotype itu bidang, bukan label</h3>
+        <p>Pada kemasan, logotype mengisi 70–85% lebar permukaan dan diletakkan di bagian bawah. Jangan mengecilkannya menjadi sekadar stiker di pojok.</p>
+      </div></li>
+      <li><div>
+        <h3>Grid adalah tekstur, bukan hiasan</h3>
+        <p>Satu lapis garis <code>grid</code> 1px dengan sisi kotak <code>grid-cell</code> (24px). Selalu di belakang, tidak pernah di atas teks.</p>
+      </div></li>
+      <li><div>
+        <h3>Badge melingkar untuk ikon</h3>
+        <p>Ikon cangkir hidup di dalam lingkaran bergaris, tidak pernah berdiri sendiri.</p>
+      </div></li>
+      <li><div>
+        <h3>Sudut nyaris tajam</h3>
+        <p>Default <code>radius-sm</code> (2px). Lingkaran penuh hanya untuk badge.</p>
+      </div></li>
+    </ol>
+  </section>
+
+  <section id="warna">
+    <p class="stamp">03 — Fondasi</p>
+    <h2>Warna</h2>
+    <p class="lede small muted">Dua tema, dan keduanya dipakai secara fisik: tema terang adalah gelas dan kotak putih, tema gelap adalah gelas hitam. Di CSS, tema gelap dinyalakan dengan <code>data-theme="dark"</code>.</p>
+
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:#F3EFE7"></div><span class="name">paper</span><span class="hex">#F3EFE7 / #141412</span></div>
+      <div class="swatch"><div class="chip" style="background:#E7E1D5"></div><span class="name">paper-sink</span><span class="hex">#E7E1D5 / #232320</span></div>
+      <div class="swatch"><div class="chip" style="background:#141412"></div><span class="name">ink</span><span class="hex">#141412 / #F3EFE7</span></div>
+      <div class="swatch"><div class="chip" style="background:#6B675F"></div><span class="name">ink-muted</span><span class="hex">#6B675F / #A8A399</span></div>
+      <div class="swatch"><div class="chip" style="background:#D8D1C2"></div><span class="name">grid</span><span class="hex">#D8D1C2 / #33332E</span></div>
+      <div class="swatch"><div class="chip" style="background:#CFC7B6"></div><span class="name">line</span><span class="hex">#CFC7B6 / #3D3C37</span></div>
+    </div>
+
+    <table>
+      <thead><tr><th>Peran</th><th>Token</th><th>Aturan</th></tr></thead>
+      <tbody>
+        <tr><td>Latar</td><td><code>paper</code>, <code>paper-sink</code></td><td><code>paper-sink</code> hanya untuk blok yang perlu dibedakan tanpa garis.</td></tr>
+        <tr><td>Teks &amp; logotype</td><td><code>ink</code></td><td>Di tema gelap, <code>ink</code> menjadi krem — logotype tetap token yang sama.</td></tr>
+        <tr><td>Teks pendukung</td><td><code>ink-muted</code></td><td>Tagline dan keterangan saja, tidak untuk kalimat utama.</td></tr>
+        <tr><td>Motif</td><td><code>grid</code></td><td>Garis 1px, jarak <code>grid-cell</code>. Tidak pernah di atas teks atau foto.</td></tr>
+        <tr><td>Garis</td><td><code>line</code></td><td>1px, pemisah dan batas kartu.</td></tr>
+      </tbody>
+    </table>
+
+    <p class="note">Kontras terhadap <code>paper</code>: <code>ink</code> 15.1:1 dan <code>ink-muted</code> 5.3:1 — keduanya lolos WCAG AA. <code>grid</code> dan <code>line</code> tidak pernah dipakai untuk teks.</p>
+  </section>
+
+  <section id="tipografi">
+    <p class="stamp">04 — Fondasi</p>
+    <h2>Tipografi</h2>
+    <p class="lede small muted"><b>Fraunces</b> membawa logotype dan judul; <b>Inter</b> membawa semua teks yang dibaca.</p>
+
+    <div class="specimen"><div class="meta"><b>logotype</b>96px / 0.9 / 600</div><div class="s-logotype">Gumiceli</div></div>
+    <div class="specimen"><div class="meta"><b>display-l</b>48px / 1.05 / 600</div><div class="s-display-l">Kopi &amp; donat</div></div>
+    <div class="specimen"><div class="meta"><b>title</b>28px / 1.2 / 600</div><div class="s-title">Glazed Strawberry</div></div>
+    <div class="specimen"><div class="meta"><b>body</b>16px / 26px / 400</div><div class="s-body">Donat diuleni tiap pagi, digoreng dalam jumlah kecil, dan habis sebelum sore.</div></div>
+    <div class="specimen"><div class="meta"><b>body-sm</b>13px / 20px / 400</div><div class="s-body-sm">Rp 18.000 · tersedia mulai pukul 07.00</div></div>
+    <div class="specimen"><div class="meta"><b>stamp</b>10px / 14px / 500 / 0.12em</div><div class="s-stamp">One cup enough need more</div></div>
+
+    <p class="note">Jangan memakai Fraunces untuk teks berjalan, dan jangan memakai Inter untuk logotype.</p>
+  </section>
+
+  <section id="skala">
+    <p class="stamp">05 — Fondasi</p>
+    <h2>Spasi &amp; radius</h2>
+    <p class="lede small muted">Semua jarak besar adalah kelipatan <code>grid-cell</code> (24px) — angka yang sama dengan sisi satu kotak motif, sehingga tata letak selalu sejajar dengan grid cetaknya.</p>
+    <ul class="bars">
+      <li><span class="label">space-2 · 8px</span><span class="bar" style="width:8px"></span></li>
+      <li><span class="label">space-4 · 16px</span><span class="bar" style="width:16px"></span></li>
+      <li><span class="label">grid-cell · 24px</span><span class="bar" style="width:24px"></span></li>
+      <li><span class="label">space-10 · 48px</span><span class="bar" style="width:48px"></span></li>
+    </ul>
+    <div class="radii">
+      <figure><div class="box" style="border-radius:2px"></div><figcaption>radius-sm · 2px<br><span class="muted">kartu, gambar, blok</span></figcaption></figure>
+      <figure><div class="box" style="border-radius:6px"></div><figcaption>radius-md · 6px<br><span class="muted">tombol, isian</span></figcaption></figure>
+      <figure><div class="box" style="border-radius:999px"></div><figcaption>radius-pill · 999px<br><span class="muted">badge, label</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="penerapan">
+    <p class="stamp">06 — Penerapan</p>
+    <h2>Dalam praktik</h2>
+    <div class="apps">
+
+      <div class="app">
+        <h3>Gelas putih</h3>
+        <p>Motif grid penuh, baris <code>stamp</code> di bahu gelas, badge di tengah, wordmark di bawah memotong lebar gelas.</p>
+        <div class="mock gridded">
+          <span class="top">One cup enough</span>
+          <img class="badge" src="assets/logo/badge.svg" alt="">
+          <img class="word" src="assets/logo/wordmark.svg" alt="Gumiceli">
+        </div>
+      </div>
+
+      <div class="app">
+        <h3>Gelas hitam</h3>
+        <p>Kebalikannya: bidang <code>ink</code> penuh, semua elemen dalam <code>paper</code>.</p>
+        <div class="mock on-ink">
+          <span class="top">Need more</span>
+          <img class="badge" src="assets/logo/badge-reversed.svg" alt="">
+          <img class="word" src="assets/logo/wordmark-reversed.svg" alt="Gumiceli">
+        </div>
+      </div>
+
+      <div class="app">
+        <h3>Kotak bawa pulang</h3>
+        <p>Grid penuh, badge di tengah atas, wordmark besar di bawah — satu wordmark per sisi panjang.</p>
+        <div class="mock gridded" style="justify-content:center;gap:var(--space-4)">
+          <img class="badge" src="assets/logo/badge.svg" alt="">
+          <img src="assets/logo/wordmark.svg" alt="Gumiceli" style="width:200px;display:block">
+        </div>
+      </div>
+
+      <div class="app">
+        <h3>Kartu nama &amp; web</h3>
+        <p>Pada bidang kecil: wordmark saja plus satu baris <code>stamp</code>, tanpa grid. Di web, grid hanya pada hero.</p>
+        <div class="mock" style="justify-content:center;gap:var(--space-2);min-height:132px">
+          <img src="assets/logo/wordmark.svg" alt="Gumiceli" style="width:150px;display:block">
+          <span class="top">Jl. Sam Ratulangi · Bitung</span>
+        </div>
+        <a class="btn" href="#">Lihat menu</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="batasan">
+    <p class="stamp">07 — Batasan</p>
+    <h2>Yang dihindari</h2>
+    <ul class="donts">
+      <li>Warna apa pun di luar <code>paper</code> dan <code>ink</code>.</li>
+      <li>Gradien dan drop shadow.</li>
+      <li>Grid di atas teks, foto, atau logo.</li>
+      <li>Logo dimiringkan, diregangkan, atau diberi outline.</li>
+      <li>Lebih dari satu wordmark dalam satu bidang pandang.</li>
+      <li>Badge dipakai tanpa lingkarannya.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p><b>Catatan.</b> Sistem ini dibaca dari foto mockup kemasan, bukan dari berkas logo asli. Font display (Fraunces) adalah <b>padanan terdekat</b>, bukan font yang sebenarnya dipakai di logo, dan badge cangkir adalah gambar ulang sederhana — bukan berkas asli. Lihat <code>README.md</code> untuk cara menggantinya.</p>
+  </footer>
+
+</div>
+</body>
+</html>
