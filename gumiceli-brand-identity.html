@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gumiceli — Brand Identity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --surface-100: #FBF8F4;
+    --surface-200: #F1E9DE;
+    --ink: #231E1A;
+    --ink-muted: #6A6058;
+    --plum: #6E2A4A;
+    --plum-deep: #45182E;
+    --gold: #B68A3C;
+    --line: #E2D9CB;
+
+    --space-2: 8px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-10: 40px;
+
+    --radius-sm: 2px;
+    --radius-md: 6px;
+    --radius-pill: 999px;
+
+    --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--surface-100);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 var(--space-10);
+  }
+
+  .overline {
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin: 0 0 var(--space-4);
+  }
+
+  h1, h2, h3 { font-family: var(--display); font-weight: 500; margin: 0; }
+
+  h1 { font-size: 96px; line-height: 0.92; letter-spacing: -0.01em; }
+  h2 { font-size: 48px; line-height: 1.08; }
+  h3 { font-size: 28px; line-height: 1.2; }
+
+  p { margin: 0 0 var(--space-6); }
+  p:last-child { margin-bottom: 0; }
+
+  .lede { max-width: 56ch; }
+  .muted { color: var(--ink-muted); }
+  .small { font-size: 13px; line-height: 20px; }
+
+  /* ---------- hero ---------- */
+  header.hero {
+    padding: 120px 0 var(--space-10);
+  }
+  header.hero .rule {
+    width: 96px;
+    height: 1px;
+    background: var(--gold);
+    margin: var(--space-6) 0 var(--space-6);
+    border: 0;
+  }
+
+  .cover {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--space-4);
+    height: 160px;
+    margin-top: var(--space-10);
+  }
+  .cover span { border-radius: var(--radius-sm); display: block; }
+  .cover .a { background: var(--plum); }
+  .cover .b { background: var(--gold); }
+  .cover .c { background: var(--plum-deep); }
+
+  /* ---------- sections ---------- */
+  section {
+    padding: var(--space-10) 0;
+    border-top: 1px solid var(--line);
+  }
+  section > .overline { margin-bottom: var(--space-2); }
+  section > h2 { margin-bottom: var(--space-6); }
+
+  .note {
+    background: var(--surface-200);
+    border-radius: var(--radius-sm);
+    padding: var(--space-6);
+    margin: var(--space-6) 0 0;
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  /* ---------- principles ---------- */
+  ol.principles {
+    list-style: none;
+    counter-reset: p;
+    margin: 0;
+    padding: 0;
+  }
+  ol.principles li {
+    counter-increment: p;
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: var(--space-4);
+    padding: var(--space-6) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  ol.principles li:last-child { border-bottom: 0; padding-bottom: 0; }
+  ol.principles li::before {
+    content: counter(p, decimal-leading-zero);
+    font-family: var(--display);
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--gold);
+  }
+  ol.principles h3 { margin-bottom: var(--space-2); }
+  ol.principles p { margin: 0; max-width: 58ch; }
+
+  /* ---------- colour ---------- */
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+  .swatch { border-radius: var(--radius-sm); overflow: hidden; }
+  .swatch .chip {
+    height: 112px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+  }
+  .swatch .name {
+    font-size: 13px;
+    line-height: 20px;
+    margin-top: var(--space-2);
+    display: block;
+  }
+  .swatch .hex {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--ink-muted);
+    display: block;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    line-height: 20px;
+  }
+  th, td {
+    text-align: left;
+    padding: var(--space-4) var(--space-4) var(--space-4) 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th {
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 11px;
+    line-height: 16px;
+    color: var(--ink-muted);
+  }
+  td code, p code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    background: var(--surface-200);
+    border-radius: var(--radius-sm);
+    padding: 1px 5px;
+  }
+
+  /* ---------- type ---------- */
+  .specimen {
+    padding: var(--space-6) 0;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: var(--space-6);
+    align-items: baseline;
+  }
+  .specimen:last-child { border-bottom: 0; }
+  .specimen .meta { font-size: 13px; line-height: 20px; color: var(--ink-muted); }
+  .specimen .meta b { display: block; color: var(--ink); font-weight: 500; }
+  .s-display-xl { font-family: var(--display); font-size: 96px; line-height: 0.92; font-weight: 500; }
+  .s-display-l  { font-family: var(--display); font-size: 48px; line-height: 1.08; font-weight: 500; }
+  .s-title      { font-family: var(--display); font-size: 28px; line-height: 1.2;  font-weight: 500; }
+  .s-body       { font-family: var(--sans); font-size: 16px; line-height: 26px; }
+  .s-body-sm    { font-family: var(--sans); font-size: 13px; line-height: 20px; }
+  .s-overline   { font-family: var(--sans); font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ---------- scale ---------- */
+  .bars { margin: 0; padding: 0; list-style: none; }
+  .bars li {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: var(--space-4);
+    align-items: center;
+    padding: var(--space-2) 0;
+  }
+  .bars .bar { background: var(--plum); height: 16px; border-radius: var(--radius-sm); }
+  .bars .label { font-size: 13px; line-height: 20px; }
+
+  .radii { display: flex; gap: var(--space-6); flex-wrap: wrap; }
+  .radii figure { margin: 0; }
+  .radii .box {
+    width: 112px; height: 72px;
+    background: var(--surface-200);
+    border: 1px solid var(--line);
+  }
+  .radii figcaption { font-size: 13px; line-height: 20px; margin-top: var(--space-2); }
+
+  /* ---------- application ---------- */
+  .apps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+  .app {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: var(--space-6);
+  }
+  .app h3 { font-size: 28px; margin-bottom: var(--space-2); }
+  .app p { font-size: 13px; line-height: 20px; margin: 0; }
+
+  .mock {
+    background: var(--surface-200);
+    border-radius: var(--radius-sm);
+    padding: var(--space-6);
+    margin-top: var(--space-4);
+    min-height: 132px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .mock .mark { font-family: var(--display); font-size: 48px; line-height: 1.08; }
+  .mock hr { border: 0; height: 1px; background: var(--gold); width: 64px; margin: var(--space-2) 0; }
+  .mock .ing { font-size: 13px; line-height: 20px; color: var(--ink-muted); }
+
+  .mock-plum {
+    background: var(--plum);
+    color: var(--surface-100);
+    justify-content: center;
+  }
+  .mock-plum .quote { font-family: var(--display); font-size: 28px; line-height: 1.2; }
+
+  .pills { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-top: var(--space-4); }
+  .pill {
+    border-radius: var(--radius-pill);
+    background: var(--surface-200);
+    color: var(--ink);
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--plum);
+    color: var(--surface-100);
+    border-radius: var(--radius-md);
+    padding: 10px 20px;
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 500;
+    text-decoration: none;
+    margin-top: var(--space-4);
+  }
+  .btn:hover { background: var(--plum-deep); }
+
+  /* ---------- donts ---------- */
+  .donts { margin: 0; padding: 0; list-style: none; }
+  .donts li {
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    line-height: 20px;
+  }
+  .donts li:last-child { border-bottom: 0; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: var(--space-10) 0 120px;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 0 var(--space-6); }
+    h1 { font-size: 56px; }
+    h2 { font-size: 34px; }
+    header.hero { padding-top: 64px; }
+    .swatches { grid-template-columns: repeat(2, 1fr); }
+    .specimen { grid-template-columns: 1fr; gap: var(--space-2); }
+    .s-display-xl { font-size: 56px; }
+    .s-display-l { font-size: 34px; }
+    .apps { grid-template-columns: 1fr; }
+    .bars li { grid-template-columns: 88px 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <p class="overline">Brand Identity</p>
+    <h1>Gumiceli</h1>
+    <hr class="rule">
+    <p class="lede">Confectionery artisan — permen kenyal dan pâte de fruits dari buah asli. Diposisikan sebagai hadiah kecil yang pantas dibungkus, bukan jajanan impulsif.</p>
+    <p class="lede muted small">Nada visualnya tenang: kertas hangat, satu warna plum yang dalam, aksen emas yang jarang, dan ruang kosong yang lega. Kalau ragu dalam sebuah keputusan desain, pilih yang lebih sunyi.</p>
+    <div class="cover" aria-hidden="true">
+      <span class="a"></span>
+      <span class="b"></span>
+      <span class="c"></span>
+    </div>
+  </header>
+
+  <section>
+    <p class="overline">01 — Fondasi</p>
+    <h2>Prinsip</h2>
+    <ol class="principles">
+      <li>
+        <div>
+          <h3>Ruang kosong itu bahan utama</h3>
+          <p>Minimal <code>space-10</code> di sekeliling logotype dan di tepi setiap materi. Jangan memenuhi bidang.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Satu warna yang berbicara</h3>
+          <p><code>plum</code> memegang identitas. <code>gold</code> hanya hadir sebagai garis atau segel — tidak pernah sebagai bidang besar, tidak pernah sebagai teks kecil.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Garis, bukan bayangan</h3>
+          <p>Pemisah dan batas memakai <code>line</code> setebal 1px. Sistem ini tidak memakai drop shadow sama sekali.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Sudut nyaris tajam</h3>
+          <p>Default <code>radius-sm</code> (2px). Bentuk kapsul (<code>radius-pill</code>) hanya untuk label rasa.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <p class="overline">02 — Fondasi</p>
+    <h2>Warna</h2>
+    <p class="lede small muted">Satu tema terang. <code>surface-100</code> adalah latar untuk hampir semua hal; <code>surface-200</code> dipakai saat sebuah blok perlu dibedakan tanpa garis.</p>
+
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:#FBF8F4"></div><span class="name">surface-100</span><span class="hex">#FBF8F4</span></div>
+      <div class="swatch"><div class="chip" style="background:#F1E9DE"></div><span class="name">surface-200</span><span class="hex">#F1E9DE</span></div>
+      <div class="swatch"><div class="chip" style="background:#231E1A"></div><span class="name">ink</span><span class="hex">#231E1A</span></div>
+      <div class="swatch"><div class="chip" style="background:#6A6058"></div><span class="name">ink-muted</span><span class="hex">#6A6058</span></div>
+      <div class="swatch"><div class="chip" style="background:#6E2A4A"></div><span class="name">plum</span><span class="hex">#6E2A4A</span></div>
+      <div class="swatch"><div class="chip" style="background:#45182E"></div><span class="name">plum-deep</span><span class="hex">#45182E</span></div>
+      <div class="swatch"><div class="chip" style="background:#B68A3C"></div><span class="name">gold</span><span class="hex">#B68A3C</span></div>
+      <div class="swatch"><div class="chip" style="background:#E2D9CB"></div><span class="name">line</span><span class="hex">#E2D9CB</span></div>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Peran</th><th>Token</th><th>Aturan</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Latar</td><td><code>surface-100</code>, <code>surface-200</code></td><td>Latar gelap hanya untuk footer dan sisi kemasan: pakai <code>plum-deep</code>.</td></tr>
+        <tr><td>Teks</td><td><code>ink</code>, <code>ink-muted</code></td><td><code>ink-muted</code> untuk keterangan dan caption saja, tidak untuk kalimat utama.</td></tr>
+        <tr><td>Merek</td><td><code>plum</code>, <code>plum-deep</code></td><td>Teks di atas <code>plum</code> selalu <code>surface-100</code>.</td></tr>
+        <tr><td>Aksen</td><td><code>gold</code></td><td>Garis, segel lilin, ikon ≥24px. <b>Bukan</b> teks di bawah 24px.</td></tr>
+        <tr><td>Garis</td><td><code>line</code></td><td>1px, selalu horizontal atau vertikal penuh.</td></tr>
+      </tbody>
+    </table>
+
+    <p class="note">Kontras terhadap <code>surface-100</code>: <code>ink</code> 14.2:1, <code>ink-muted</code> 5.4:1, <code>plum</code> 9.1:1 — semuanya lolos AA. <code>gold</code> hanya 3.1:1, jadi dibatasi untuk elemen dekoratif dan teks berukuran besar.</p>
+  </section>
+
+  <section>
+    <p class="overline">03 — Fondasi</p>
+    <h2>Tipografi</h2>
+    <p class="lede small muted">Dua keluarga. <b>Cormorant Garamond</b> membawa nama dan judul; <b>Inter</b> membawa semua teks yang dibaca, termasuk label bahan dan harga.</p>
+
+    <div class="specimen">
+      <div class="meta"><b>display-xl</b>96px / 0.92 / 500</div>
+      <div class="s-display-xl">Gumiceli</div>
+    </div>
+    <div class="specimen">
+      <div class="meta"><b>display-l</b>48px / 1.08 / 500</div>
+      <div class="s-display-l">Rasa buah asli</div>
+    </div>
+    <div class="specimen">
+      <div class="meta"><b>title</b>28px / 1.2 / 500</div>
+      <div class="s-title">Markisa &amp; Jeruk Nipis</div>
+    </div>
+    <div class="specimen">
+      <div class="meta"><b>body</b>16px / 26px / 400</div>
+      <div class="s-body">Dimasak perlahan dari bubur buah segar, dicetak dalam loyang kayu, lalu dipotong tangan satu per satu.</div>
+    </div>
+    <div class="specimen">
+      <div class="meta"><b>body-sm</b>13px / 20px / 400</div>
+      <div class="s-body-sm">Bahan: bubur markisa, gula tebu, pektin apel, air jeruk nipis. Berat bersih 120 g.</div>
+    </div>
+    <div class="specimen">
+      <div class="meta"><b>overline</b>11px / 16px / 500 / 0.08em</div>
+      <div class="s-overline">Koleksi Musim Hujan</div>
+    </div>
+
+    <p class="note">Jangan memakai <b>Cormorant Garamond</b> untuk teks berjalan, dan jangan memakai <b>Inter</b> untuk nama brand.</p>
+  </section>
+
+  <section>
+    <p class="overline">04 — Fondasi</p>
+    <h2>Spasi &amp; radius</h2>
+
+    <ul class="bars">
+      <li><span class="label">space-2 · 8px</span><span class="bar" style="width:8px"></span></li>
+      <li><span class="label">space-4 · 16px</span><span class="bar" style="width:16px"></span></li>
+      <li><span class="label">space-6 · 24px</span><span class="bar" style="width:24px"></span></li>
+      <li><span class="label">space-10 · 40px</span><span class="bar" style="width:40px"></span></li>
+    </ul>
+
+    <div class="radii" style="margin-top:var(--space-6)">
+      <figure><div class="box" style="border-radius:2px"></div><figcaption>radius-sm · 2px<br><span class="muted">kartu, gambar, blok</span></figcaption></figure>
+      <figure><div class="box" style="border-radius:6px"></div><figcaption>radius-md · 6px<br><span class="muted">tombol, isian</span></figcaption></figure>
+      <figure><div class="box" style="border-radius:999px"></div><figcaption>radius-pill · 999px<br><span class="muted">label rasa</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <p class="overline">05 — Penerapan</p>
+    <h2>Dalam praktik</h2>
+
+    <div class="apps">
+      <div class="app">
+        <h3>Kemasan</h3>
+        <p>Latar <code>surface-100</code>, logotype di sepertiga atas, satu garis <code>gold</code> 1px di bawahnya, daftar bahan dalam <code>ink-muted</code> di bagian bawah.</p>
+        <div class="mock">
+          <div class="mark">Gumiceli</div>
+          <hr>
+          <div class="ing">Markisa &amp; jeruk nipis · 120 g</div>
+        </div>
+      </div>
+
+      <div class="app">
+        <h3>Sosial media</h3>
+        <p>Satu blok <code>plum</code> penuh dengan satu kalimat dalam <code>surface-100</code>. Tanpa foto.</p>
+        <div class="mock mock-plum">
+          <div class="quote">Dipotong tangan, satu per satu.</div>
+        </div>
+      </div>
+
+      <div class="app">
+        <h3>Label rasa</h3>
+        <p>Kapsul <code>radius-pill</code>, isi <code>surface-200</code>, teks <code>overline</code> dalam <code>ink</code>.</p>
+        <div class="pills">
+          <span class="pill">Markisa</span>
+          <span class="pill">Kelapa Pandan</span>
+          <span class="pill">Jeruk Nipis</span>
+          <span class="pill">Mangga Harum</span>
+        </div>
+      </div>
+
+      <div class="app">
+        <h3>Web</h3>
+        <p>Hero satu layar: nama, satu kalimat, satu foto. Grid produk dua kolom di desktop, kartu tanpa bayangan — hanya <code>line</code>.</p>
+        <a class="btn" href="#">Lihat koleksi</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="overline">06 — Batasan</p>
+    <h2>Yang dihindari</h2>
+    <ul class="donts">
+      <li>Gradien apa pun, termasuk gradien plum ke emas.</li>
+      <li>Drop shadow pada kartu, tombol, atau kemasan.</li>
+      <li><code>gold</code> sebagai bidang besar atau sebagai teks di bawah 24px.</li>
+      <li>Lebih dari satu <code>display-xl</code> dalam satu halaman.</li>
+      <li>Huruf tebal (bold) pada Cormorant Garamond — berat maksimal 500.</li>
+      <li>Foto produk di atas blok <code>plum</code>; blok plum selalu polos.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p><b>Catatan.</b> Ini sistem awal yang dibangun dari arahan singkat (kategori makanan &amp; minuman, nuansa minimal &amp; elegan), bukan dari aset brand yang sudah ada. Nilai warna, tipografi, dan skala di sini adalah usulan.</p>
+    <p>Belum ada: logo dan monogram, font berlisensi (saat ini memakai padanan Google Fonts), ikonografi, foto produk, dan komponen UI.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
