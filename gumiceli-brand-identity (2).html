@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gumiceli — Brand Identity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F3EFE7;
+    --paper-sink: #E7E1D5;
+    --ink: #141412;
+    --ink-muted: #6B675F;
+    --grid: #D8D1C2;
+    --line: #CFC7B6;
+
+    --space-2: 8px;
+    --space-4: 16px;
+    --grid-cell: 24px;
+    --space-10: 48px;
+
+    --radius-sm: 2px;
+    --radius-md: 6px;
+    --radius-pill: 999px;
+
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 var(--space-10); }
+
+  .stamp {
+    font-size: 10px;
+    line-height: 14px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin: 0 0 var(--space-4);
+  }
+
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; }
+  h1 { font-size: 112px; line-height: 0.9; letter-spacing: -0.02em; }
+  h2 { font-size: 48px; line-height: 1.05; letter-spacing: -0.01em; }
+  h3 { font-size: 28px; line-height: 1.2; }
+
+  p { margin: 0 0 var(--grid-cell); }
+  p:last-child { margin-bottom: 0; }
+  .lede { max-width: 56ch; }
+  .muted { color: var(--ink-muted); }
+  .small { font-size: 13px; line-height: 20px; }
+
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    background: var(--paper-sink);
+    border-radius: var(--radius-sm);
+    padding: 1px 5px;
+  }
+
+  /* grid motif */
+  .gridded {
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: var(--grid-cell) var(--grid-cell);
+  }
+
+  /* ---------- hero ---------- */
+  header.hero { padding: 96px 0 var(--space-10); position: relative; }
+  header.hero .mark {
+    width: 112px; height: 112px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-pill);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: var(--grid-cell);
+  }
+  header.hero .mark svg { display: block; }
+  header.hero h1 { margin-bottom: var(--space-4); }
+
+  .cover {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: var(--grid-cell);
+    height: 200px;
+    margin-top: var(--space-10);
+  }
+  .cover > div { border-radius: var(--radius-sm); }
+  .cover .solid { background: var(--ink); }
+  .cover .stack { display: grid; grid-template-rows: 1fr 1fr; gap: var(--grid-cell); }
+  .cover .tint { background: var(--paper-sink); }
+
+  /* ---------- sections ---------- */
+  section { padding: var(--space-10) 0; border-top: 1px solid var(--line); }
+  section > .stamp { margin-bottom: var(--space-2); }
+  section > h2 { margin-bottom: var(--grid-cell); }
+
+  .note {
+    background: var(--paper-sink);
+    border-radius: var(--radius-sm);
+    padding: var(--grid-cell);
+    margin-top: var(--grid-cell);
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  /* ---------- principles ---------- */
+  ol.principles { list-style: none; counter-reset: p; margin: 0; padding: 0; }
+  ol.principles li {
+    counter-increment: p;
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: var(--space-4);
+    padding: var(--grid-cell) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  ol.principles li:last-child { border-bottom: 0; padding-bottom: 0; }
+  ol.principles li::before {
+    content: counter(p, decimal-leading-zero);
+    font-family: var(--display);
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--ink-muted);
+  }
+  ol.principles h3 { margin-bottom: var(--space-2); }
+  ol.principles p { margin: 0; max-width: 58ch; }
+
+  /* ---------- colour ---------- */
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--grid-cell);
+    margin-bottom: var(--grid-cell);
+  }
+  .swatch .chip {
+    height: 120px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+  }
+  .swatch .name { font-size: 13px; line-height: 20px; margin-top: var(--space-2); display: block; }
+  .swatch .hex { font-size: 13px; line-height: 20px; color: var(--ink-muted); display: block; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 20px; }
+  th, td {
+    text-align: left;
+    padding: var(--space-4) var(--space-4) var(--space-4) 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th {
+    font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    font-size: 10px; line-height: 14px; color: var(--ink-muted);
+  }
+
+  /* ---------- type ---------- */
+  .specimen {
+    padding: var(--grid-cell) 0;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: var(--grid-cell);
+    align-items: baseline;
+  }
+  .specimen:last-child { border-bottom: 0; }
+  .specimen .meta { font-size: 13px; line-height: 20px; color: var(--ink-muted); }
+  .specimen .meta b { display: block; color: var(--ink); font-weight: 500; }
+  .s-logotype  { font-family: var(--display); font-size: 88px; line-height: 0.9;  font-weight: 600; letter-spacing: -0.02em; }
+  .s-display-l { font-family: var(--display); font-size: 48px; line-height: 1.05; font-weight: 600; }
+  .s-title     { font-family: var(--display); font-size: 28px; line-height: 1.2;  font-weight: 600; }
+  .s-body      { font-family: var(--sans); font-size: 16px; line-height: 26px; }
+  .s-body-sm   { font-family: var(--sans); font-size: 13px; line-height: 20px; }
+  .s-stamp     { font-family: var(--sans); font-size: 10px; line-height: 14px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+
+  /* ---------- scale ---------- */
+  .bars { margin: 0; padding: 0; list-style: none; }
+  .bars li { display: grid; grid-template-columns: 128px 1fr; gap: var(--space-4); align-items: center; padding: var(--space-2) 0; }
+  .bars .bar { background: var(--ink); height: 16px; border-radius: var(--radius-sm); }
+  .bars .label { font-size: 13px; line-height: 20px; }
+
+  .radii { display: flex; gap: var(--grid-cell); flex-wrap: wrap; margin-top: var(--grid-cell); }
+  .radii figure { margin: 0; }
+  .radii .box { width: 120px; height: 72px; background: var(--paper-sink); border: 1px solid var(--line); }
+  .radii figcaption { font-size: 13px; line-height: 20px; margin-top: var(--space-2); }
+
+  /* ---------- application ---------- */
+  .apps { display: grid; grid-template-columns: 1fr 1fr; gap: var(--grid-cell); }
+  .app { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: var(--grid-cell); }
+  .app h3 { margin-bottom: var(--space-2); }
+  .app > p { font-size: 13px; line-height: 20px; margin: 0; }
+
+  .mock {
+    border-radius: var(--radius-sm);
+    padding: var(--grid-cell);
+    margin-top: var(--space-4);
+    min-height: 168px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--line);
+  }
+  .mock .top { font-size: 10px; line-height: 14px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+  .mock .ring {
+    width: 56px; height: 56px;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-pill);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mock .wordmark {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
+  .mock-dark { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .mock-dark .wordmark, .mock-dark .top { color: var(--paper); }
+
+  .btn {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: var(--radius-md);
+    padding: 10px 20px;
+    font-size: 13px; line-height: 20px; font-weight: 500;
+    text-decoration: none;
+    margin-top: var(--space-4);
+  }
+  .btn:hover { opacity: 0.85; }
+
+  .donts { margin: 0; padding: 0; list-style: none; }
+  .donts li { padding: var(--space-4) 0; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 20px; }
+  .donts li:last-child { border-bottom: 0; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: var(--space-10) 0 96px;
+    font-size: 13px; line-height: 20px; color: var(--ink-muted);
+  }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 0 var(--grid-cell); }
+    h1 { font-size: 60px; }
+    h2 { font-size: 34px; }
+    header.hero { padding-top: 56px; }
+    .swatches { grid-template-columns: repeat(2, 1fr); }
+    .specimen { grid-template-columns: 1fr; gap: var(--space-2); }
+    .s-logotype { font-size: 52px; }
+    .s-display-l { font-size: 34px; }
+    .apps { grid-template-columns: 1fr; }
+    .cover { grid-template-columns: 1fr; height: auto; }
+    .cover > div { min-height: 120px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <p class="stamp">Brand Identity · One cup enough need more</p>
+    <div class="mark" aria-hidden="true">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M14 26 h20 l-2.5 12 a3 3 0 0 1 -3 2.5 h-9 a3 3 0 0 1 -3 -2.5 z"/>
+        <path d="M24 22 c0 -4 4 -5 4 -9 c0 -3 -2.5 -5 -5 -5"/>
+      </svg>
+    </div>
+    <h1>Gumiceli</h1>
+    <p class="lede">Kedai kopi dan donat. Identitasnya monokrom dan grafis: kertas krem, tinta hitam pekat, motif grid tipis, dan satu logotype serif tebal yang mengisi hampir seluruh lebar kemasan.</p>
+    <p class="lede muted small">Tidak ada warna lain — warna datang dari produknya sendiri (glasir merah muda, gula, kopi), bukan dari desainnya.</p>
+
+    <div class="cover" aria-hidden="true">
+      <div class="solid"></div>
+      <div class="stack">
+        <div class="tint gridded"></div>
+        <div class="solid"></div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <p class="stamp">01 — Fondasi</p>
+    <h2>Prinsip</h2>
+    <ol class="principles">
+      <li><div>
+        <h3>Dua warna saja</h3>
+        <p><code>paper</code> dan <code>ink</code>. Setiap permukaan adalah salah satu dari keduanya, dibalik — gelas putih bertinta hitam, gelas hitam bertinta krem. Tidak ada warna ketiga.</p>
+      </div></li>
+      <li><div>
+        <h3>Logotype itu bidang, bukan label</h3>
+        <p>Pada kemasan, logotype mengisi 70–85% lebar permukaan dan diletakkan di bagian bawah. Jangan mengecilkannya menjadi sekadar stiker di pojok.</p>
+      </div></li>
+      <li><div>
+        <h3>Grid adalah tekstur, bukan hiasan</h3>
+        <p>Satu lapis garis <code>grid</code> 1px dengan sisi kotak <code>grid-cell</code> (24px). Selalu di belakang, tidak pernah di atas teks.</p>
+      </div></li>
+      <li><div>
+        <h3>Badge melingkar untuk ikon</h3>
+        <p>Ikon cangkir hidup di dalam lingkaran bergaris 1px, tidak pernah berdiri sendiri.</p>
+      </div></li>
+      <li><div>
+        <h3>Sudut nyaris tajam</h3>
+        <p>Default <code>radius-sm</code> (2px). Lingkaran penuh hanya untuk badge.</p>
+      </div></li>
+    </ol>
+  </section>
+
+  <section>
+    <p class="stamp">02 — Fondasi</p>
+    <h2>Warna</h2>
+    <p class="lede small muted">Dua tema, dan keduanya dipakai secara fisik: tema terang adalah gelas dan kotak putih, tema gelap adalah gelas hitam.</p>
+
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:#F3EFE7"></div><span class="name">paper</span><span class="hex">#F3EFE7 / #141412</span></div>
+      <div class="swatch"><div class="chip" style="background:#E7E1D5"></div><span class="name">paper-sink</span><span class="hex">#E7E1D5 / #232320</span></div>
+      <div class="swatch"><div class="chip" style="background:#141412"></div><span class="name">ink</span><span class="hex">#141412 / #F3EFE7</span></div>
+      <div class="swatch"><div class="chip" style="background:#6B675F"></div><span class="name">ink-muted</span><span class="hex">#6B675F / #A8A399</span></div>
+      <div class="swatch"><div class="chip" style="background:#D8D1C2"></div><span class="name">grid</span><span class="hex">#D8D1C2 / #33332E</span></div>
+      <div class="swatch"><div class="chip" style="background:#CFC7B6"></div><span class="name">line</span><span class="hex">#CFC7B6 / #3D3C37</span></div>
+    </div>
+
+    <table>
+      <thead><tr><th>Peran</th><th>Token</th><th>Aturan</th></tr></thead>
+      <tbody>
+        <tr><td>Latar</td><td><code>paper</code>, <code>paper-sink</code></td><td><code>paper-sink</code> hanya untuk blok yang perlu dibedakan tanpa garis.</td></tr>
+        <tr><td>Teks &amp; logotype</td><td><code>ink</code></td><td>Di tema gelap, <code>ink</code> menjadi krem — logotype tetap token yang sama.</td></tr>
+        <tr><td>Teks pendukung</td><td><code>ink-muted</code></td><td>Tagline dan keterangan saja, tidak untuk kalimat utama.</td></tr>
+        <tr><td>Motif</td><td><code>grid</code></td><td>Garis 1px, jarak <code>grid-cell</code>. Tidak pernah di atas teks atau foto.</td></tr>
+        <tr><td>Garis</td><td><code>line</code></td><td>1px, pemisah dan batas kartu.</td></tr>
+      </tbody>
+    </table>
+
+    <p class="note">Kontras terhadap <code>paper</code>: <code>ink</code> 15.1:1 dan <code>ink-muted</code> 5.3:1 — keduanya lolos AA. <code>grid</code> dan <code>line</code> tidak pernah dipakai untuk teks.</p>
+  </section>
+
+  <section>
+    <p class="stamp">03 — Fondasi</p>
+    <h2>Tipografi</h2>
+    <p class="lede small muted"><b>Fraunces</b> membawa logotype dan judul; <b>Inter</b> membawa semua teks yang dibaca.</p>
+
+    <div class="specimen"><div class="meta"><b>logotype</b>96px / 0.9 / 600</div><div class="s-logotype">Gumiceli</div></div>
+    <div class="specimen"><div class="meta"><b>display-l</b>48px / 1.05 / 600</div><div class="s-display-l">Kopi &amp; donat</div></div>
+    <div class="specimen"><div class="meta"><b>title</b>28px / 1.2 / 600</div><div class="s-title">Glazed Strawberry</div></div>
+    <div class="specimen"><div class="meta"><b>body</b>16px / 26px / 400</div><div class="s-body">Donat diuleni tiap pagi, digoreng dalam jumlah kecil, dan habis sebelum sore.</div></div>
+    <div class="specimen"><div class="meta"><b>body-sm</b>13px / 20px / 400</div><div class="s-body-sm">Rp 18.000 · tersedia mulai pukul 07.00</div></div>
+    <div class="specimen"><div class="meta"><b>stamp</b>10px / 14px / 500 / 0.12em</div><div class="s-stamp">One cup enough need more</div></div>
+
+    <p class="note">Jangan memakai Fraunces untuk teks berjalan, dan jangan memakai Inter untuk logotype.</p>
+  </section>
+
+  <section>
+    <p class="stamp">04 — Fondasi</p>
+    <h2>Spasi &amp; radius</h2>
+    <p class="lede small muted">Semua jarak besar adalah kelipatan <code>grid-cell</code> (24px) — angka yang sama dengan sisi satu kotak motif, sehingga tata letak selalu sejajar dengan grid cetaknya.</p>
+    <ul class="bars">
+      <li><span class="label">space-2 · 8px</span><span class="bar" style="width:8px"></span></li>
+      <li><span class="label">space-4 · 16px</span><span class="bar" style="width:16px"></span></li>
+      <li><span class="label">grid-cell · 24px</span><span class="bar" style="width:24px"></span></li>
+      <li><span class="label">space-10 · 48px</span><span class="bar" style="width:48px"></span></li>
+    </ul>
+    <div class="radii">
+      <figure><div class="box" style="border-radius:2px"></div><figcaption>radius-sm · 2px<br><span class="muted">kartu, gambar, blok</span></figcaption></figure>
+      <figure><div class="box" style="border-radius:6px"></div><figcaption>radius-md · 6px<br><span class="muted">tombol, isian</span></figcaption></figure>
+      <figure><div class="box" style="border-radius:999px"></div><figcaption>radius-pill · 999px<br><span class="muted">badge, label</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <p class="stamp">05 — Penerapan</p>
+    <h2>Dalam praktik</h2>
+    <div class="apps">
+
+      <div class="app">
+        <h3>Gelas putih</h3>
+        <p>Motif grid penuh, baris <code>stamp</code> di bahu gelas, badge cangkir di tengah, logotype di bawah memotong lebar gelas.</p>
+        <div class="mock gridded">
+          <span class="top">One cup enough</span>
+          <span class="ring">
+            <svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M14 26 h20 l-2.5 12 a3 3 0 0 1 -3 2.5 h-9 a3 3 0 0 1 -3 -2.5 z"/>
+              <path d="M24 22 c0 -4 4 -5 4 -9 c0 -3 -2.5 -5 -5 -5"/>
+            </svg>
+          </span>
+          <span class="wordmark">Gumiceli</span>
+        </div>
+      </div>
+
+      <div class="app">
+        <h3>Gelas hitam</h3>
+        <p>Kebalikannya: bidang <code>ink</code> penuh, semua elemen dalam <code>paper</code>, grid tetap ada tapi nyaris tak terlihat.</p>
+        <div class="mock mock-dark">
+          <span class="top">Need more</span>
+          <span class="ring">
+            <svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M14 26 h20 l-2.5 12 a3 3 0 0 1 -3 2.5 h-9 a3 3 0 0 1 -3 -2.5 z"/>
+              <path d="M24 22 c0 -4 4 -5 4 -9 c0 -3 -2.5 -5 -5 -5"/>
+            </svg>
+          </span>
+          <span class="wordmark">Gumiceli</span>
+        </div>
+      </div>
+
+      <div class="app">
+        <h3>Kotak bawa pulang</h3>
+        <p>Grid penuh, badge di tengah atas, logotype besar di bawah — satu logotype per sisi panjang.</p>
+        <div class="mock gridded" style="justify-content:center;gap:var(--space-4)">
+          <span class="ring">
+            <svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M14 26 h20 l-2.5 12 a3 3 0 0 1 -3 2.5 h-9 a3 3 0 0 1 -3 -2.5 z"/>
+              <path d="M24 22 c0 -4 4 -5 4 -9 c0 -3 -2.5 -5 -5 -5"/>
+            </svg>
+          </span>
+          <span class="wordmark" style="font-size:48px">Gumiceli</span>
+        </div>
+      </div>
+
+      <div class="app">
+        <h3>Kartu nama &amp; web</h3>
+        <p>Pada bidang kecil: logotype saja plus satu baris <code>stamp</code>, tanpa grid. Di web, grid hanya pada hero.</p>
+        <div class="mock" style="justify-content:center;gap:var(--space-2);min-height:120px">
+          <span class="wordmark" style="font-size:36px">Gumiceli</span>
+          <span class="top muted">Jl. Sam Ratulangi · Bitung</span>
+        </div>
+        <a class="btn" href="#">Lihat menu</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <p class="stamp">06 — Batasan</p>
+    <h2>Yang dihindari</h2>
+    <ul class="donts">
+      <li>Warna apa pun di luar <code>paper</code> dan <code>ink</code>.</li>
+      <li>Gradien dan drop shadow.</li>
+      <li>Grid di atas teks, foto, atau logotype.</li>
+      <li>Logotype dimiringkan, diregangkan, atau diberi outline.</li>
+      <li>Lebih dari satu logotype dalam satu bidang pandang.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p><b>Catatan.</b> Sistem ini dibaca dari foto mockup kemasan, bukan dari berkas logo asli. Font display di sini (Fraunces) adalah <b>padanan terdekat</b>, bukan font yang sebenarnya dipakai di logo. Nilai warna juga diambil dari foto, jadi bisa meleset karena pencahayaan.</p>
+    <p>Ikon cangkir pada halaman ini adalah <b>penanda posisi</b> yang saya gambar ulang secara sederhana, bukan badge asli Anda. Kirim berkas vektor logo dan badge (.ai/.svg) serta nama font aslinya supaya sistem ini bisa dikunci ke nilai yang benar.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
